@@ -49,7 +49,7 @@ h[1].value_size == 10;
 # struct izm_http_headers_parser
 Structure for saving states of the parser.
 
-The definition of this structure depends on implemention, and might be changed in future. **DO NOT** access or modify members of this structure directly.
+The definition of this structure depends on implemention, and might be changed in future. **DO NOT** access members of this structure directly.
 
 This structure must be zero-initialized before calling izm_http_parse_headers for the first time.
 
@@ -114,6 +114,6 @@ parse_string("Hey buddy I think you've got the wrong door.\r\n\r\n") /* IZM_PARS
 ## Notes
 - When resuming from `IZM_PARSER_CONTINUE`, the value of `input` must be **EXACTLY THE SAME** of previous calls. (i. e. must be the **SAME ADDRESS**).
 
-- All output arguments are guaranteed to be used write-only.
+- All output parameters need no initialization.
 
-- In case of an `IZM_PARSER_BAD_REQUEST`, complete fields with correct syntax will still be filled.
+- The parser may fill some of header field structures even when some error occurs. However, such behavior should not be considered in practical usage.
