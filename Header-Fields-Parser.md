@@ -87,7 +87,7 @@ int izm_http_parse_headers(struct izm_http_headers_parser *parser,
 ## Return values
 - `IZM_PARSER_OK`: EOF(CRLFCRLF) encountered.
 
-- `IZM_PARSER_CONTINUE`: More input data is required for completing parsing.
+- `IZM_PARSER_CONTINUE`: More input data is required for completing parsing or no empty header field structures available.
 
 - `IZM_PARSER_BAD_REQUEST`: Syntax error found in input data. Resuming is not possible after returning this value.
 
