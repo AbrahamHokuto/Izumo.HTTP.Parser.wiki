@@ -51,7 +51,7 @@ rl.httpver_minor == 1;
 # struct izm_http_request_line_parser
 Structure for saving states of the parser.
 
-The definition of this structure depends on implemention, and might be changed in future. **DO NOT** access or modify members of this structure directly.
+The definition of this structure depends on implemention, and might be changed in future. **DO NOT** access members of this structure directly.
 
 This structure must be zero-initialized before calling izm_http_parse_request_line for the first time.
 
@@ -110,6 +110,6 @@ parse_string("F@CK♂U");	    /* IZM_PARSER_BAD_REQUEST */
 ## Notes
 - When resuming from `IZM_PARSER_CONTINUE`, the value of `input` must be **EXACTLY THE SAME** of previous calls. (i. e. must be the **SAME ADDRESS**).
 
-- All output arguments are guaranteed to be used write-only.
+- All output parameters need no initialization.
 
-- Even in case of `IZM_PARSER_BAD_REQUEST`, there may still be some fields in `request_line` available.
+- Some fields in request_line structure may be available even some error occurs. However, they are currently undocumented and such behavior should not be considered in practical usages.
