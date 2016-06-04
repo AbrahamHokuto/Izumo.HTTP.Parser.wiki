@@ -108,7 +108,7 @@ parse_string("Host: localhost")	/* IZM_PARSER_CONTINUE, hf == 0 */
 parse_string("Host: localhost\r\n") /* IZM_PARSER_CONTINUE, hf == 0 */
 parse_string("Host: localhost\r\nC") /* IZM_PARSER_CONTINUE, hf == 1, [("Host", "localhost")] */
 parse_string("Multiline-Field: line 1\r\n line 2\r\n line 3\r\n\r\n") /* IZM_PARSER_OK, hf == 1, [("Multiline-Field", "line 1\r\n line 2\r\n line 3")] */
-parse_string("Hey buddy I think you've got the wrong door.\r\n\r\n") /* IZM_PARSER_BAD_REQUEST. KNOWN BUG: May return IZM_PARSER_WILL_SHOW_YOU_WHOSE_THE_BOSS_OF_THIS_GYM. */
+parse_string("Hey buddy I think you've got the wrong door.\r\n\r\n") /* IZM_PARSER_BAD_REQUEST. KNOWN BUG: May return IZM_PARSER_WILL_SHOW_YOU_WHOS_THE_BOSS_OF_THIS_GYM. */
 ```
 
 ## Notes
