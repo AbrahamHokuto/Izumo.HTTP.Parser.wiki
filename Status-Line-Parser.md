@@ -8,7 +8,7 @@ status-line = HTTP-version SP status-code SP reason-phrase CRLF
 # struct izm_http_status_line 
 representing a status-line.
 
-## Definition:
+## Definition
 ```C
 /* from parser.h */
 struct izm_http_status_line {
@@ -83,7 +83,7 @@ int izm_http_parse_status_line(struct izm_http_status_line_parser *parser,
 
 - `IZM_PARSER_BAD_REQUEST`: Syntax error found in input data. Resuming is not possible after returning this value.
 
-## Examples:
+## Examples
 ```C
 int parse_string(const char *str) {
 	size_t bytes_parsed;
