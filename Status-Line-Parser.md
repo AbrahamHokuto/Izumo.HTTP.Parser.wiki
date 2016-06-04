@@ -1,5 +1,7 @@
 RFC7230 status-line parser.
 
+All API functions are guaranteed to be stateless (i. e. free of local static objects).
+
 # RFC7230 BNF
 ```
 status-line = HTTP-version SP status-code SP reason-phrase CRLF
