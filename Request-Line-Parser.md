@@ -112,4 +112,4 @@ parse_string("F@CK♂U");	    /* IZM_PARSER_BAD_REQUEST */
 
 - All output parameters need no initialization.
 
-- Some fields in request_line structure may be available even some error occurs. However, they are currently undocumented and such behavior should not be considered in practical usages.
+- Some fields in request_line structure may be available even when some error occurs. However, they are currently undocumented and such behavior should not be considered in practical usages.
