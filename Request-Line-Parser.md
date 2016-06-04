@@ -104,7 +104,7 @@ parse_string("GET ");		    /* IZM_PARSER_CONTINUE, rl.method and rl.method_size 
 parse_string("GET / ");		    /* IZM_PARSER_CONTINUE, rl.method, rl.method_size, rl.target and rl.target_size is available */
 parse_string("GET / HTTP/1");	    /* IZM_PARSER_CONTINUE, rl.method, rl.method_size, rl.target, rl.target_size and rl.httpver_major is available */
 parse_string("GET / HTTP/1.1");	    /* IZM_PARSER_CONTINUE, all fields available */
-parse_string("F@CK♂U");	    /* IZM_PARSER_BAD_REQUEST */
+parse_string("F@CK♂U\r\n");	    /* IZM_PARSER_BAD_REQUEST */
 ```
 
 ## Notes
