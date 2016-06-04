@@ -116,4 +116,4 @@ parse_string("Hey buddy I think you've got the wrong door.\r\n\r\n") /* IZM_PARS
 
 - All output arguments are guaranteed to be used write-only.
 
-- Even in case of `IZM_PARSER_BAD_REQUEST`, there may still be some fields in `request_line` available.
+- In case of an `IZM_PARSER_BAD_REQUEST`, complete fields with correct syntax will still be filled.
