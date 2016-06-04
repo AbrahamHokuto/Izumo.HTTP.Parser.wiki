@@ -1,15 +1,14 @@
-# Request Line Parser
 RFC7230 request-line parser.
 
-## RFC7230 BNF
+# RFC7230 BNF
 ```
 request-line = method SP request-target SP HTTP-version CRLF
 ```
 
-## struct izm_http_request_line 
+# struct izm_http_request_line 
 representing a request-line.
 
-### Definition:
+## Definition:
 ```C
 /* from parser.h */
 struct izm_http_request_line {
@@ -36,7 +35,7 @@ struct izm_http_request_line {
 
 - `int httpver_minor`:  minor version number of requested http protocol.
 
-### Example
+## Example
 ```C
 char buf[] = "GET /example HTTP/1.1\r\n";
 struct izm_http_request_line rl;
@@ -49,7 +48,7 @@ rl.httpver_major == 1;
 rl.httpver_minor == 1;
 ```
 
-## struct izm_http_request_line_parser
+# struct izm_http_request_line_parser
 Structure for saving states of the parser.
 
 The definition of this structure depends on implemention, and might be changed in future. **DO NOT** access or modify members of this structure directly.
@@ -58,10 +57,10 @@ This structure must be zero-initialized before calling izm_http_parse_request_li
 
 No desctructor is required.
 
-## int izm_http_parse_request_line()
+# int izm_http_parse_request_line()
 Extract request-line from `input`.
 
-### Declaration
+## Declaration
 ```C
 /* from parser.h */
 int izm_http_parser_request_line(struct izm_http_request_line_parser *parser,  
@@ -70,7 +69,7 @@ int izm_http_parser_request_line(struct izm_http_request_line_parser *parser,
                                    const char *input, size_t input_size);
 ```
 
-### Arguments
+## Arguments
 - Input/Output `struct izm_http_request_line_parser *parser`: parser structure for saving internal states.
 
 - Output `struct izm_http_request_line *request_line`: request-line object extracted from `input`.
@@ -81,14 +80,14 @@ int izm_http_parser_request_line(struct izm_http_request_line_parser *parser,
 
 - Input `size_t input_size`: Available size of `input`.
 
-### Return values
+## Return values
 - `IZM_PARSER_OK`: Completed parsing the request-line without any error. All fields in `request_line` is available.
 
 - `IZM_PARSER_CONTINUE`: More input data is required for completing parsing. Any field in `request_line` not available yet is guaranteed to be unchanged.
 
 - `IZM_PARSER_BAD_REQUEST`: Syntax error found in input data. Resuming is not possible after returning this value.
 
-### Examples:
+## Examples:
 ```C
 int parse_string(const char *str) {
 	size_t bytes_parsed;
@@ -108,7 +107,7 @@ parse_string("GET / HTTP/1.1");	    /* IZM_PARSER_CONTINUE, all fields available
 parse_string("F@CK♂U");	    /* IZM_PARSER_BAD_REQUEST */
 ```
 
-### Notes
+## Notes
 - When resuming from `IZM_PARSER_CONTINUE`, the value of `input` must be **EXACTLY THE SAME** of previous calls. (i. e. must be the **SAME ADDRESS**).
 
 - All output arguments are guaranteed to be used write-only.
