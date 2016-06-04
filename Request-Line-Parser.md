@@ -1,5 +1,7 @@
 RFC7230 request-line parser.
 
+All API functions are guaranteed to be stateless (i. e. free of local static objects).
+
 # RFC7230 BNF
 ```
 request-line = method SP request-target SP HTTP-version CRLF
