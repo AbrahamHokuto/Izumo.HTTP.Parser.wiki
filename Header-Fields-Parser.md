@@ -8,7 +8,7 @@ header-field = field-name ":" OWS field-value OWS
 # struct izm_http_header
 representing a header-field.
 
-## Definition:
+## Definition
 ```C
 /* from parser.h */
 struct izm_http_header {
@@ -89,7 +89,7 @@ int izm_http_parse_headers(struct izm_http_headers_parser *parser,
 
 - `IZM_PARSER_BAD_REQUEST`: Syntax error found in input data. Resuming is not possible after returning this value.
 
-## Examples:
+## Examples
 ```C
 int parse_string(const char *str) {
 	size_t bytes_parsed;
