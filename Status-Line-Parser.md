@@ -99,7 +99,7 @@ parse_string("HTTP");		     /* IZM_PARSER_CONTINUE, no fields in sl is available
 parse_string("HTTP/1");		     /* IZM_PARSER_CONTINUE, sl.httpver_major is available */
 parse_string("HTTP/1.1 200 ");	     /* IZM_PARSER_CONTINUE, sl.httpver_major, sl.httpver_minor and sl.status_code is available */
 parse_string("HTTP/1.1 200 OK\r");   /* IZM_PARSER_CONTINUE, all fields available */
-parse_string("F@CK♂U");	    /* IZM_PARSER_BAD_REQUEST */
+parse_string("F@CK♂U\r\n");	    /* IZM_PARSER_BAD_REQUEST */
 ```
 
 ## Notes
