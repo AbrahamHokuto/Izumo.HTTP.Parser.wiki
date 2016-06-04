@@ -53,7 +53,7 @@ Structure for saving states of the parser.
 
 The definition of this structure depends on implemention, and might be changed in future. **DO NOT** access or modify members of this structure directly.
 
-This structure must be zero-initialized before calling izm_http_parse_request_line directly.
+This structure must be zero-initialized before calling izm_http_parse_request_line for the first time.
 
 No desctructor is required.
 
