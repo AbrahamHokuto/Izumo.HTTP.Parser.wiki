@@ -52,7 +52,7 @@ rl.httpver_minor == 1;
 ## struct izm_http_request_line_parser
 Structure for saving states of the parser.
 
-The definition of this structure depends on implemention, and might be changed in future. *DO NOT* access or modify members of this structure directly.
+The definition of this structure depends on implemention, and might be changed in future. **DO NOT** access or modify members of this structure directly.
 
 This structure must be zero-initialized before calling izm_http_parse_request_line directly.
 
@@ -90,12 +90,13 @@ int izm_http_parser_request_line(struct izm_http_request_line_parser *parser,
 
 ### Examples:
 ```C
-int parse_string(const char *str, struct izm_http_request_line *rl) {
+int parse_string(const char *str) {
 	size_t bytes_parsed;
 	struct izm_http_request_line_parser rlp;
+	struct izm_http_request_line rl;
 	bzero(&rlp, sizeof(rlp));
 	
-	return izm_http_parse_request_line(&rlp, rl, &bytes_parsed, str, strlen(str));
+	return izm_http_parse_request_line(&rlp, &rl, &bytes_parsed, str, strlen(str));
 }
 
 parse_string("GET / HTTP/1.1\r\n"); /* IZM_PARSER_OK */
@@ -108,8 +109,8 @@ parse_string("F@CK♂U");	    /* IZM_PARSER_BAD_REQUEST */
 ```
 
 ### Notes
-- When resuming from IZM_PARSER_CONTINUE, the value of `input` must be EXACTLY THE SAME of previous calls. (i. e. must be the SAME ADDRESS).
+- When resuming from `IZM_PARSER_CONTINUE`, the value of `input` must be **EXACTLY THE SAME** of previous calls. (i. e. must be the **SAME ADDRESS**).
 
 - All output arguments are guaranteed to be used write-only.
 
-- Even in case of IZM_PARSER_BAD_REQUEST, there may still be some fields in `request_line` available.
+- Even in case of `IZM_PARSER_BAD_REQUEST`, there may still be some fields in `request_line` available.
