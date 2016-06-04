@@ -1,5 +1,7 @@
 RFC7230 header-field parser.
 
+All API functions are guaranteed to be stateless (i. e. free of local static objects).
+
 # RFC7230 BNF
 ```
 header-field = field-name ":" OWS field-value OWS
